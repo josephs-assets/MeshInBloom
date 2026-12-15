@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+Open Demo_Bloom and press Play.
+Stop playback. Save the level under a new name in your project.
+
+00:00:08.000 --> 00:00:15.000
+Select Flower Sculpture. Turn on Use Text.
+Enter LOVE. Set Text Height to 70 cm and Letter Spacing to 12 cm.
+
+00:00:15.000 --> 00:00:21.000
+Choose Roboto Black and click Generate.
+For tighter gaps, reduce Diameter. Generate again after a change.
+
+00:00:21.000 --> 00:00:29.000
+Set Bloom Pattern to Left to Right.
+Set Bloom Duration to 7.5 seconds. Enable Play on Start and Generate.
+
+00:00:29.000 --> 00:00:38.000
+Try Demo_MarbleBust for selective planting.
+Select Flower Sculpture. Click Selective Coverage to keep the face clear.
+
+00:00:38.000 --> 00:00:45.000
+Open Demo_GardenKeeper. Select Planted keeper.
+In Colour, open Regions. Change Boots to Rose, then Generate.
+
+00:00:45.000 --> 00:00:53.000
+Click Bake Motion, then Create Bloom Sequence.
+Save All. Open LS_Bloom and drag the playhead to check the reveal.
+
+00:00:53.000 --> 00:01:01.000
+Choose Save Design Preset and save the new asset.
+On another actor, select it under Design Preset and click Apply Design Preset.
+
+00:01:01.000 --> 00:01:09.000
+Preview a frame, then choose Bake Static Mesh.
+This wide shot uses simplified plants. Save the mesh and its materials.
+
+00:01:09.000 --> 00:01:16.000
+Import an FBX as a Static Mesh in the Content Browser.
+Place Flower Sculpture. Turn off Use Text. Drag the asset to Source Mesh.
+
+00:01:16.000 --> 00:01:23.000
+Choose Carnival and click Apply Botanical Preset.
+Try Lagoon on the same model. A saved Design also restores the original shape.
+
+00:01:23.000 --> 00:01:32.000
+Choose From Point and set the local Growth Origin.
+Generate and play. Here the bloom takes 4 seconds and the season takes 7.

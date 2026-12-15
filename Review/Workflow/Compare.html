@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare plantings and mesh bakes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1919;color:#f8f4e7;font:16px/1.45 "Segoe UI",sans-serif}main{width:min(96%,980px);margin:auto;padding:18px 0}header,nav{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}h1{font:400 clamp(27px,4vw,42px) Georgia,serif;margin:0 auto 0 0}a{color:#eac087}nav{margin:15px 0}button{font:inherit;background:#203837;color:inherit;border:1px solid #406560;border-radius:4px;padding:.4em .9em;cursor:pointer}button[aria-pressed=true]{background:#f5cf92;color:#112823}figure{--split:50%;width:min(100%,100vh);position:relative;aspect-ratio:3/2;margin:auto;border:1px solid #39605a;cursor:ew-resize;touch-action:pan-y;overflow:hidden}img{position:absolute;inset:0;width:100%;pointer-events:none}#live{clip-path:inset(0 calc(100% - var(--split)) 0 0)}figure:after{content:"";pointer-events:none;position:absolute;top:0;bottom:0;left:var(--split);width:2px;background:#ffda99}span{position:absolute;top:12px;left:10px;padding:4px 9px;background:#0b1919de;border-radius:3px;font-size:14px}span+span{right:10px;left:auto}input{display:block;width:min(100%,100vh);height:24px;margin:14px auto 2px;accent-color:#efbf7c}figcaption{text-align:center;color:#68594f;font-size:14px}p{max-width:760px;margin:12px auto;text-align:center}
+body{color:#2f2a26;background:#fbf8f3;font-family:system-ui,"Segoe UI",sans-serif}h1{font-family:inherit;font-weight:700;letter-spacing:-.035em}a{color:#924823}button{background:white;border-color:#eadfd3;border-radius:8px}button[aria-pressed=true]{color:white;background:#924823}span{color:#fff}figure{border-radius:12px;border-color:#eadfd3;background:#0c0c0e}figure img{height:100%;object-fit:contain}input{accent-color:#924823}figure:after{background:#ffb284}
+</style></head><body>
+<main><header><h1>Compare the results</h1><a href="../../index.html#keep">Field guide ↗</a></header>
+<nav><button aria-pressed="true">Compact · Wide</button><button aria-pressed="false">Compact · Close</button><button aria-pressed="false">Full Detail · Close</button><button id="butterfly" aria-pressed="false">Your mesh · Butterfly</button></nav>
+<figure><img id="mesh" src="Compact.png" alt="Baked mesh"><img id="live" src="Live.png" alt="Live planting"><span>Live</span><span id="name">Compact</span></figure>
+<input type="range" min="0" max="100" value="50" aria-label="Reveal live planting">
+<div style="text-align:center;color:#68594f;font-size:14px">Drag the divider or use the arrow keys to compare the captures.</div><p id="caption" aria-live="polite"></p>
+</main><script>
+const frame=document.querySelector('figure'),range=document.querySelector('input'),buttons=Array.from(document.querySelectorAll('button'))
+const looks=[
+ ['Live','Compact','43,694 planted pieces become one mesh with 584,700 triangles. The custom elephant is a development example.'],
+ ['LiveClose','CompactClose','The simplified mesh replaces leaf edges and petal folds with basic shapes. Use Freeze Mesh Pose for the original detail on large sculptures.'],
+ ['DetailLive','DetailBaked','The small panel keeps 279,358 triangles and material detail. The two captures sample wind at slightly different times.'],
+ ['../CustomerMesh/Raw','../CustomerMesh/Open','The same custom FBX before and after Carnival. The butterfly is a separate example.']]
+function move(v){range.value=v;frame.style.setProperty('--split',range.value+'%')}
+function show(i){
+ document.querySelector('#live').src=looks[i][0]+'.png'
+ document.querySelector('#mesh').src=looks[i][1]+'.png'
+ frame.style.aspectRatio=i===3?'16/9':'3/2'
+ const before=i===3?'Source':'Live',after=i===3?'Carnival':i===2?'Full Detail':'Compact'
+ document.querySelector('figure span').textContent=before
+ document.querySelector('#name').textContent=after
+ document.querySelector('#live').alt=i===3?'Imported butterfly':'Live planting'
+ document.querySelector('#mesh').alt=i===3?'Planted butterfly':'Baked mesh'
+ range.setAttribute('aria-label','Reveal '+before.toLowerCase())
+ document.querySelector('#caption').textContent=looks[i][2]
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+ move(50)
+}
+function drag(e){const r=frame.getBoundingClientRect();move(100*(e.clientX-r.left)/r.width)}
+frame.onpointerdown=e=>{frame.setPointerCapture(e.pointerId);drag(e)}
+frame.onpointermove=e=>{if(frame.hasPointerCapture(e.pointerId))drag(e)}
+range.oninput=()=>move(range.value)
+buttons.forEach((b,i)=>b.onclick=()=>show(i))
+show(location.hash==="#butterfly"?3:0)
+</script></body></html>
